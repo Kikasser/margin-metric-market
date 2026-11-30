@@ -81,8 +81,8 @@ function Calc({ slug }: { slug: string }) {
   const [values, setValues] = useState<Record<string, number>>(
     Object.fromEntries(c.fields.map((f) => [f.key, f.default])),
   );
-  const invalid = Object.values(values).some((v) => !Number.isFinite(v)) || (slug === "margen" && (values.precio <= 0 || values.coste <= 0)) || (slug === "punto-de-equilibrio" && (values.fijos < 0 || values.variable < 0 || values.precio <= values.variable)) || (slug === "ebitda" && values.ingresos <= 0) || (slug === "roi" && values.inversion <= 0) || (slug === "cac" && (values.clientes <= 0 || values.marketing < 0 || values.ventas < 0)) || (slug === "ltv" && (values.churn <= 0 || values.churn > 100 || values.margen < 0 || values.margen > 100 || values.cac < 0 || values.ticket < 0)) || (slug === "precio-de-venta" && (values.margen >= 100 || values.coste < 0 || values.iva < 0)) || (slug === "rentabilidad" && (values.fondos <= 0 || values.activos <= 0));
-  const results = invalid ? [] : c.compute(values).filter((r) => !(slug === "ltv" && values.cac === 0 && r.format === "x"));
+  const invalid = Object.values(values).some((v) => !Number.isFinite(v)) || (slug === "margen" && (values.precio <= 0 || values.coste < 0)) || (slug === "punto-de-equilibrio" && (values.fijos < 0 || values.variable < 0 || values.precio <= values.variable)) || (slug === "ebitda" && values.ingresos < 0) || (slug === "roi" && values.inversion <= 0) || (slug === "cac" && (values.clientes <= 0 || values.marketing < 0 || values.ventas < 0)) || (slug === "ltv" && (values.churn <= 0 || values.churn > 100 || values.margen < 0 || values.margen > 100 || values.cac < 0 || values.ticket < 0)) || (slug === "precio-de-venta" && (values.margen >= 100 || values.coste < 0 || values.iva < 0)) || (slug === "rentabilidad" && (values.fondos <= 0 || values.activos <= 0));
+  const results = invalid ? [] : c.compute(values).filter((r) => !(slug === "ltv" && values.cac === 0 && r.format === "x") && !(slug === "margen" && values.coste === 0 && r.label === "Markup") && !(slug === "ebitda" && values.ingresos === 0 && r.format === "pct"));
   const guide = guides[slug];
   return (
     <div className="min-h-screen">
@@ -113,6 +113,7 @@ function Calc({ slug }: { slug: string }) {
           <div className="result-panel">
             <span className="eyebrow opacity-70">Resultado</span>
             {invalid && <p role="status" className="mt-6">Revisa los importes y denominadores: con estos datos no se puede calcular un resultado interpretable.</p>}
+            {!invalid && ((slug === "margen" && values.coste === 0) || (slug === "ebitda" && values.ingresos === 0) || (slug === "ltv" && values.cac === 0)) && <p className="mt-4 text-sm">Se omite el indicador cuyo denominador es cero.</p>}
             <dl className="mt-6 space-y-6">
               {results.map((r) => (
                 <div key={r.label}>
