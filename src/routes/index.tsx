@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { calculators } from "@/lib/calculators";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
+import { ForecastWorkspace } from "@/components/forecast-workspace";
 import { BusinessPlan } from "@/components/business-plan";
 
 export const Route = createFileRoute("/")({
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Simula la rentabilidad mensual, compara escenarios de ventas y calcula precios, márgenes, EBITDA, ROI, CAC y LTV con fórmulas y casos prácticos.",
+          "Planifica tu negocio a 12 meses, simula rentabilidad y tesorería, compara escenarios de ventas y calcula precios, márgenes, EBITDA, ROI, CAC y LTV con fórmulas y casos prácticos.",
       },
       { property: "og:title", content: "BusinessCalc | Decide con números" },
       {
@@ -43,9 +44,9 @@ function Index() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 className="rounded-xl bg-primary px-5 py-3 font-medium text-primary-foreground"
-                href="#simulador"
+                href="#plan-anual"
               >
-                Simular mi negocio
+                Crear mi plan anual
               </a>
               <a
                 className="rounded-xl border px-5 py-3 font-medium hover:bg-accent"
@@ -83,7 +84,10 @@ function Index() {
             </p>
           </div>
         </section>
-        <BusinessPlan />
+        <ForecastWorkspace />
+        <div className="mt-12">
+          <BusinessPlan />
+        </div>
         <section id="calculadoras" className="scroll-mt-6 py-16">
           <p className="eyebrow text-primary">Biblioteca de modelos</p>
           <h2 className="mt-2 font-display text-4xl">
