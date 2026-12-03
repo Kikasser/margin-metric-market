@@ -3,29 +3,23 @@ import { Link } from "@tanstack/react-router";
 export function SiteHeader() {
   return (
     <header className="border-b">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5">
         <Link to="/" className="font-display text-2xl">
           Business<span className="text-primary">Calc</span>
         </Link>
-        <span className="hidden font-mono text-xs text-muted-foreground sm:block">
-          8 calculadoras · gratis
-        </span>
+        <nav aria-label="Navegación principal" className="flex flex-wrap justify-end gap-3 text-sm">
+          <a className="hover:underline" href="/#simulador">
+            Simulador
+          </a>
+          <a className="hover:underline" href="/#calculadoras">
+            Calculadoras
+          </a>
+          <a className="hover:underline" href="/#guia">
+            Guía
+          </a>
+        </nav>
       </div>
     </header>
-  );
-}
-
-export function AdSlot() {
-  return (
-    <aside className="ad-slot">
-      <span className="eyebrow">Patrocinado</span>
-      <p className="mt-2 font-display text-xl">
-        Espacio para software y plantillas recomendadas
-      </p>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Contabilidad, CRM, facturación y plantillas Excel para tu empresa.
-      </p>
-    </aside>
   );
 }
 
@@ -34,7 +28,8 @@ export function SiteFooter() {
     <footer className="border-t">
       <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-muted-foreground">
         <p>
-          © {new Date().getFullYear()} BusinessCalc · Resultados orientativos, no constituyen asesoramiento financiero.
+          © {new Date().getFullYear()} BusinessCalc · Resultados orientativos, no constituyen
+          asesoramiento financiero.
         </p>
         <div className="mt-4 flex flex-wrap gap-4">
           <a href="/aviso-legal" className="hover:underline">
@@ -51,4 +46,3 @@ export function SiteFooter() {
     </footer>
   );
 }
-
