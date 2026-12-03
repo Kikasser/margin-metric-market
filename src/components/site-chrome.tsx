@@ -8,6 +8,9 @@ export function SiteHeader() {
           Business<span className="text-primary">Calc</span>
         </Link>
         <nav aria-label="Navegación principal" className="flex flex-wrap justify-end gap-3 text-sm">
+          <a className="hover:underline" href="/#plan-anual">
+            Plan anual
+          </a>
           <a className="hover:underline" href="/#simulador">
             Simulador
           </a>
