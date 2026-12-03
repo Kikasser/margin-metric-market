@@ -25,7 +25,8 @@ export const calculators: Calculator[] = [
       { key: "coste", label: "Coste del producto", suffix: "€", default: 60 },
     ],
     compute: (v) => {
-      const p = g(v, "precio"), c = g(v, "coste");
+      const p = g(v, "precio"),
+        c = g(v, "coste");
       return [
         { label: "Margen", value: safe(((p - c) / p) * 100), format: "pct" },
         { label: "Beneficio por unidad", value: p - c, format: "eur" },
@@ -56,11 +57,12 @@ export const calculators: Calculator[] = [
     slug: "ebitda",
     name: "EBITDA",
     short: "EBITDA",
-    description: "Beneficio operativo antes de intereses, impuestos, depreciaciones y amortizaciones.",
+    description:
+      "Beneficio operativo antes de intereses, impuestos, depreciaciones y amortizaciones.",
     formula: "EBITDA = Ingresos − Coste de ventas − Gastos operativos",
     fields: [
       { key: "ingresos", label: "Ingresos", suffix: "€", default: 500000 },
-      { key: "cogs", label: "Coste de ventas", suffix: "€", default: 200000 },
+      { key: "cogs", label: "Coste de ventas (sin D&A)", suffix: "€", default: 200000 },
       { key: "opex", label: "Gastos operativos (sin D&A)", suffix: "€", default: 150000 },
     ],
     compute: (v) => {
@@ -76,13 +78,19 @@ export const calculators: Calculator[] = [
     name: "ROI",
     short: "ROI",
     description: "Retorno sobre la inversión de una campaña, proyecto o compra.",
-    formula: "ROI = (Ganancia − Inversión) / Inversión",
+    formula: "ROI = (Retorno neto de otros costes − Inversión) / Inversión",
     fields: [
       { key: "inversion", label: "Inversión", suffix: "€", default: 5000 },
-      { key: "ganancia", label: "Ingresos obtenidos", suffix: "€", default: 8000 },
+      {
+        key: "ganancia",
+        label: "Retorno antes de restar la inversión (neto de otros costes)",
+        suffix: "€",
+        default: 8000,
+      },
     ],
     compute: (v) => {
-      const i = g(v, "inversion"), r = g(v, "ganancia");
+      const i = g(v, "inversion"),
+        r = g(v, "ganancia");
       return [
         { label: "ROI", value: safe(((r - i) / i) * 100), format: "pct" },
         { label: "Beneficio neto", value: r - i, format: "eur" },
@@ -101,7 +109,11 @@ export const calculators: Calculator[] = [
       { key: "clientes", label: "Nuevos clientes", default: 60 },
     ],
     compute: (v) => [
-      { label: "CAC", value: safe((g(v, "marketing") + g(v, "ventas")) / g(v, "clientes")), format: "eur" },
+      {
+        label: "CAC",
+        value: safe((g(v, "marketing") + g(v, "ventas")) / g(v, "clientes")),
+        format: "eur",
+      },
     ],
   },
   {
@@ -120,7 +132,11 @@ export const calculators: Calculator[] = [
       const ltv = safe((g(v, "ticket") * (g(v, "margen") / 100)) / (g(v, "churn") / 100));
       return [
         { label: "LTV", value: ltv, format: "eur" },
-        { label: "Vida media del cliente (meses)", value: safe(100 / g(v, "churn")), format: "num" },
+        {
+          label: "Vida media del cliente (meses)",
+          value: safe(100 / g(v, "churn")),
+          format: "num",
+        },
         { label: "Ratio LTV:CAC", value: safe(ltv / g(v, "cac")), format: "x" },
       ];
     },
@@ -167,7 +183,8 @@ export const getCalculator = (slug: string) => calculators.find((c) => c.slug ==
 
 export function formatResult(r: Result) {
   const n = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 });
-  if (r.format === "eur") return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(r.value);
+  if (r.format === "eur")
+    return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(r.value);
   if (r.format === "pct") return `${n.format(r.value)} %`;
   if (r.format === "x") return `${n.format(r.value)}x`;
   return n.format(r.value);
