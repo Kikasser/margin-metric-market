@@ -146,8 +146,8 @@ export const Route = createRootRouteWithContext<{
       },
       {
         rel: "icon",
-        href: "/favicon.ico",
-        type: "image/x-icon",
+        href: "/brand.svg",
+        type: "image/svg+xml",
       },
     ],
   }),

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { calculators } from "@/lib/calculators";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { ForecastWorkspace } from "@/components/forecast-workspace";
+import { PremiumHero } from "@/components/premium-hero";
 import { BusinessPlan } from "@/components/business-plan";
 
 export const Route = createFileRoute("/")({
@@ -31,59 +32,7 @@ function Index() {
     <div className="min-h-screen">
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-5 md:px-8">
-        <section className="grid items-center gap-8 py-14 md:grid-cols-[1.3fr_0.7fr] md:py-20">
-          <div>
-            <p className="eyebrow text-primary">Finanzas prácticas para pequeñas empresas</p>
-            <h1 className="mt-4 font-display text-5xl leading-[1.06] md:text-7xl">
-              Antes de decidir, <em className="text-primary">haz los números.</em>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Evalúa precios, costes, rentabilidad y crecimiento. Compara decisiones con datos
-              propios, descarga los resultados y entiende cómo se calculan.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                className="rounded-xl bg-primary px-5 py-3 font-medium text-primary-foreground"
-                href="#plan-anual"
-              >
-                Crear mi plan anual
-              </a>
-              <a
-                className="rounded-xl border px-5 py-3 font-medium hover:bg-accent"
-                href="#calculadoras"
-              >
-                Explorar calculadoras
-              </a>
-            </div>
-          </div>
-          <div className="rounded-3xl border bg-card p-7 shadow-sm">
-            <p className="eyebrow text-muted-foreground">Ejemplo ficticio · comercio</p>
-            <p className="mt-5 text-sm">180 ventas al mes × 50 €</p>
-            <p className="mt-1 font-mono text-4xl text-primary">9.000 €</p>
-            <div className="my-5 h-3 overflow-hidden rounded-full bg-muted flex">
-              <div className="bg-primary" style={{ width: "48%" }} />
-              <div className="bg-amber-500" style={{ width: "35.56%" }} />
-              <div className="bg-emerald-300" style={{ width: "16.44%" }} />
-            </div>
-            <dl className="space-y-3 text-sm">
-              <div className="flex justify-between">
-                <dt>Costes variables</dt>
-                <dd>4.320 €</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt>Costes fijos</dt>
-                <dd>3.200 €</dd>
-              </div>
-              <div className="flex justify-between border-t pt-3 font-medium">
-                <dt>Resultado operativo</dt>
-                <dd className="text-primary">1.480 €</dd>
-              </div>
-            </dl>
-            <p className="mt-4 text-xs text-muted-foreground">
-              Si vende 20 % menos, el resultado baja a 544 €. Prueba tus cifras en el simulador.
-            </p>
-          </div>
-        </section>
+        <PremiumHero />
         <ForecastWorkspace />
         <div className="mt-12">
           <BusinessPlan />

@@ -14,5 +14,25 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    pages: [
+      "/",
+      ...[
+        "margen",
+        "punto-de-equilibrio",
+        "ebitda",
+        "roi",
+        "cac",
+        "ltv",
+        "precio-de-venta",
+        "rentabilidad",
+      ].map((s) => "/calculadoras/" + s),
+    ].map((path) => ({ path })),
+    prerender: {
+      enabled: true,
+      crawlLinks: false,
+      failOnError: true,
+      autoStaticPathsDiscovery: false,
+    },
+    sitemap: { enabled: false },
   },
 });

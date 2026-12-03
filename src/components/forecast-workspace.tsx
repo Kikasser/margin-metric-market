@@ -118,7 +118,7 @@ export function ForecastWorkspace() {
   }
   return (
     <section id="plan-anual" className="scroll-mt-6 rounded-3xl border bg-card overflow-hidden">
-      <div className="bg-[#142c37] text-white p-5 md:p-9">
+      <div className="bc-workspace-banner text-white p-5 md:p-9">
         <div className="flex flex-wrap justify-between gap-4 items-start">
           <div>
             <p className="text-emerald-300 text-xs font-semibold tracking-widest uppercase">
@@ -323,7 +323,7 @@ export function ForecastWorkspace() {
           </div>
         </div>
         {!result ? (
-          <p role="alert" className="rounded-lg border border-red-400 p-4 text-red-800">
+          <p role="alert" className="rounded-lg border border-red-400 p-4 text-red-300">
             Revisa los valores: las unidades deben ser enteras, los importes no negativos y el
             crecimiento entre −100 % y 100 %.
           </p>
@@ -365,8 +365,8 @@ export function ForecastWorkspace() {
                 <div className="rounded-xl border p-4">
                   <p className="text-sm font-medium">Ingresos vs. costes operativos</p>
                   <div className="mt-3 flex gap-4 text-xs">
-                    <span className="text-emerald-800">■ Ingresos</span>
-                    <span className="text-orange-800">■ Costes</span>
+                    <span className="text-emerald-300">■ Ingresos</span>
+                    <span className="text-amber-300">■ Costes</span>
                   </div>
                   <div
                     className="mt-4 flex items-end h-40 gap-1"
@@ -389,7 +389,7 @@ export function ForecastWorkspace() {
                               title={money(r.revenue)}
                             />
                             <div
-                              className="bg-orange-500 flex-1 rounded-t-sm"
+                              className="bg-amber-500 flex-1 rounded-t-sm"
                               style={{ height: ((r.fixed + r.variable) / max) * 100 + "%" }}
                               title={money(r.fixed + r.variable)}
                             />
@@ -526,7 +526,7 @@ export function ForecastWorkspace() {
                           (v, j) => (
                             <td
                               key={j}
-                              className={"p-2 font-mono " + (v < 0 ? "text-red-700" : "")}
+                              className={"p-2 font-mono " + (v < 0 ? "text-red-300" : "")}
                             >
                               {money(v)}
                             </td>

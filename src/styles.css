@@ -193,3 +193,139 @@
   padding: 1.5rem;
   background: var(--secondary);
 }
+
+/* BusinessCalc — Aurum / Emerald identity */
+:root {
+  color-scheme: dark;
+  --radius: .65rem;
+  --background: oklch(.175 .025 168);
+  --foreground: oklch(.947 .019 90);
+  --card: oklch(.225 .033 165);
+  --card-foreground: oklch(.947 .019 90);
+  --popover: oklch(.25 .045 165);
+  --popover-foreground: oklch(.947 .019 90);
+  --primary: oklch(.82 .102 83);
+  --primary-foreground: oklch(.205 .035 162);
+  --secondary: oklch(.265 .04 163);
+  --secondary-foreground: oklch(.947 .019 90);
+  --muted: oklch(.25 .026 165);
+  --muted-foreground: oklch(.75 .025 155);
+  --accent: oklch(.32 .05 165);
+  --accent-foreground: oklch(.96 .02 90);
+  --border: oklch(.38 .047 162);
+  --input: oklch(.39 .045 162);
+  --ring: oklch(.82 .102 83);
+  --highlight: oklch(.84 .11 84);
+}
+html { scroll-behavior:smooth; scroll-padding-top: 100px; }
+body { background:radial-gradient(ellipse at 10% 4%,#17372d 0,transparent 36%),#0b1916; font-family: "IBM Plex Sans", "Segoe UI",Arial,sans-serif; }
+.font-display { font-weight: 400; letter-spacing:-.035em; }
+h1,h2,h3 { color:#f2eddf; }
+button, a, input, select { -webkit-tap-highlight-color:transparent; }
+button:not(:disabled),summary { cursor:pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid #e1c47c; outline-offset:3px; }
+.bc-header { border-bottom:1px solid #29483c; background:#0c1d18f5; position:sticky; top:0; z-index:50; box-shadow:0 6px 20px #0002; }
+.bc-header-inner { max-width:1280px; margin:auto; padding:14px 28px; display:flex; align-items:center; gap:32px; justify-content:space-between; }
+.bc-brand { display:flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none; }
+.bc-brand > span { font-family:"Fraunces",Georgia,serif;font-size:24px;line-height:1.05;letter-spacing:-1.1px; color:#f5f0e5; }
+.bc-brand > span > span { color:#d8b777; }
+.bc-brand small { display:block;font:9px/1.4 "IBM Plex Mono",monospace;letter-spacing:2px;color:#adbdab;margin-top:3px; }
+.bc-navigation { display:flex;gap:8px;align-items:center; }
+.bc-nav-group { position:relative; }
+.bc-nav-group summary { display:flex;align-items:center;gap:8px;padding:12px 10px;color:#d0dbcf;font-size:14px;list-style:none;font-weight:500; }
+.bc-nav-group summary::-webkit-details-marker { display:none; }
+.bc-nav-group[open] summary,.bc-nav-group summary:hover { color:#e9ca89; }
+.bc-chevron { width:7px;height:7px;border-right:1.5px solid #c5a76c;border-bottom:1.5px solid #c5a76c;transform:rotate(45deg);margin-top:-4px; }
+.bc-nav-group[open] .bc-chevron { transform:rotate(225deg); margin-top:3px; }
+.bc-nav-dropdown { position:absolute;top:100%;left:0;min-width:232px;padding:7px;border:1px solid #496052;background:#142b23;box-shadow:0 18px 40px #0008;border-radius:10px; }
+.bc-nav-dropdown a { display:block;padding:11px 12px;color:#f0eddf;font-size:14px;border-radius:5px;white-space:nowrap; }
+.bc-nav-dropdown a:hover { background:#23483b;color:#ead29a; }
+.bc-header-action { padding:11px 15px;border:1px solid #867348;color:#ead099;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap; }
+.bc-header-action:hover { background:#2b3423; }
+.bc-hero { display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center;margin:32px 0 22px;padding:48px 38px;position:relative;overflow:hidden;border-radius:20px;border:1px solid #385444;background:radial-gradient(ellipse at 22% 15%,#23483890,transparent 70%),radial-gradient(ellipse at 100% 100%,#153c2e,transparent 55%),linear-gradient(140deg,#11281f,#091914);box-shadow:0 30px 70px #0003; }
+.bc-hero::before { content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(#9fbea32b 1px,transparent 1px),linear-gradient(90deg,#9fbea32b 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000); }
+.bc-hero-copy,.bc-terminal { position:relative; }
+.bc-kicker { display:flex;gap:8px;align-items:center;font:600 10px/1.5 "IBM Plex Mono",monospace;letter-spacing:1.45px;color:#dec08b; }
+.bc-rule { display:block;width:28px;height:1px;background:#cfb27b; }
+.bc-hero h1 { font-family:"Fraunces",Georgia,serif;font-size:clamp(50px,5.2vw,76px);line-height:.99;letter-spacing:-.055em;font-weight:400;margin:25px 0 22px;max-width:520px; }
+.bc-hero h1 em { display:block;color:#e3c17d;font-weight:400; }
+.bc-hero-copy>p { max-width:480px;font-size:16px;line-height:1.75;color:#c3d2c2; }
+.bc-hero-actions { display:flex;gap:12px;flex-wrap:wrap;margin:27px 0 20px; }
+.bc-gold-button,.bc-outline-button { display:flex;gap:9px;align-items:center;justify-content:center;border-radius:6px;min-height:48px;padding:12px 17px;font-size:14px;font-weight:600;transition:background .15s, transform .15s; }
+.bc-gold-button { background:linear-gradient(115deg,#f0d99e,#d4ad60);color:#14291e;box-shadow:0 7px 20px #d2ad5430; }
+.bc-gold-button:hover { background:#f1dca5;transform:translateY(-2px); }
+.bc-outline-button { border:1px solid #54715d;color:#e0e8da; }
+.bc-outline-button:hover { background:#264a38; }
+.bc-trust { display:flex;flex-wrap:wrap;gap:15px;align-items:center;color:#a7c3b0;font-size:12px; }
+.bc-trust span { display:flex;align-items:center;gap:5px; }
+.bc-terminal { background:linear-gradient(160deg,#142c22,#0e211b);border:1px solid #59735e;border-radius:13px;padding:21px 23px;box-shadow:0 20px 40px #0005; }
+.bc-terminal-top { display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #344e40;padding-bottom:13px; }
+.bc-live { display:inline-block;width:7px;height:7px;border-radius:50%;background:#8ee0b2;box-shadow:0 0 12px #88d7b0; }
+.bc-chip { border:1px solid #6a7357;border-radius:4px;color:#e1c48b;background:#2a3828;padding:5px 7px;font:10px/1.2 monospace;letter-spacing:.8px; }
+.bc-term-main { padding:18px 0 13px;display:flex;flex-direction:column; }
+.bc-term-main>span { font-size:13px;color:#adbdaf; }
+.bc-term-main>strong { font-family:"Fraunces",Georgia,serif;font-size:clamp(42px,5vw,60px);line-height:1.15;color:#e9cf90;letter-spacing:-.045em;font-weight:400;font-variant-numeric:tabular-nums; }
+.bc-term-main>strong.bc-negative { color:#f0a39b; }
+.bc-term-main small { color:#8ed5aa;font-size:13px; }
+.bc-bars { display:grid;gap:13px;padding:5px 0 16px; }
+.bc-bars>div { display:grid;grid-template-columns:1fr auto;gap:7px;font-size:12px;color:#c3d4c4; }
+.bc-bars b { font:500 12px "IBM Plex Mono",monospace;color:#e8efdf; }
+.bc-bars i { grid-column:1/-1;display:block;height:7px;background:#293e34;border-radius:3px;overflow:hidden; }
+.bc-bars i span { display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#23765a,#8aca9f);transition:width .15s; }
+.bc-bars i .bc-cost-bar { background:linear-gradient(90deg,#947541,#e2bf7a); }
+.bc-slide { border-top:1px solid #344e40;padding-top:15px; }
+.bc-slide label{display:flex;justify-content:space-between;color:#e3e7db;font-size:13px;}
+.bc-slide label strong{color:#e2c58b;font-family:monospace;}
+.bc-slide input{width:100%;accent-color:#dfc184;cursor:pointer;margin:9px 0;}
+.bc-slide>div{display:flex;justify-content:space-between;font-size:10px;color:#a1b6a4;}
+.bc-terminal-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 10px;}
+.bc-terminal-bottom>div{background:#1d382d;border:1px solid #385545;border-radius:7px;padding:10px 11px;display:flex;flex-direction:column;}
+.bc-terminal-bottom span{font-size:11px;color:#b3c5b6;}
+.bc-terminal-bottom strong{font:500 16px/1.4 "IBM Plex Mono",monospace;color:#ead29b;}
+.bc-example{color:#a9b9ab;font-size:11px;line-height:1.5;}
+.bc-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:38px;}
+.bc-paths>a{display:flex;align-items:center;gap:14px;padding:18px 16px;background:#14281f;border:1px solid #395444;border-radius:10px;transition:background .15s;}
+.bc-paths>a:hover{background:#214535;border-color:#b59a64;}
+.bc-paths>a>svg{color:#d8b777;width:25px;height:25px;flex-shrink:0;}
+.bc-paths>a>div{display:flex;flex-direction:column;flex:1;gap:5px;}
+.bc-paths span{color:#bfa773;font:10px monospace;letter-spacing:1px;}
+.bc-paths strong{font:400 21px/1.1 "Fraunces",Georgia,serif;color:#f4efe2;}
+.bc-paths small{font-size:12px;color:#b3c1b5;}
+.bc-paths .bc-path-arrow{width:15px;color:#a5beab;}
+.bc-workspace-banner{background:radial-gradient(ellipse at 90% 0,#285541,transparent 70%),linear-gradient(115deg,#193e2e,#10271f);}
+.result-panel,.bc-result-surface{background:radial-gradient(ellipse at 90% 0,#254f3b,transparent 75%),#143329;color:#edf1e4;border:1px solid #547258;box-shadow:0 18px 42px #0004;}
+.result-panel dd{color:#e9d098;}
+.bc-result-surface > p:nth-child(2){color:#e9d098;}
+.calc-tile{background:linear-gradient(145deg,#1b3227,#14271f);border-color:#395444;box-shadow:0 4px 12px #0002;transition:transform .15s,border .15s;}
+.calc-tile:hover{background:#244638;border-color:#b49b65;transform:translateY(-3px);}
+input[type=number],input[type=text],select{color:#f1eee1;}
+select option{background:#1b3529;color:#f1eee1;}
+#plan-anual,#simulador,#calculadoras,#guia {scroll-margin-top:85px;}
+#simulador .bg-primary{color:#182a20;}
+@media(max-width:1000px){
+ .bc-header-inner{gap:12px;padding:12px 20px;flex-wrap:wrap;}
+ .bc-header-action{display:none;}
+ .bc-hero{gap:25px;padding:36px 26px;}
+ .bc-hero h1{font-size:56px;}
+ .bc-paths>a{padding:14px 10px;gap:9px;}
+ .bc-paths strong{font-size:18px;}
+}
+@media(max-width:720px){
+ .bc-header-inner{gap:9px;padding:10px 16px;}
+ .bc-brand svg{width:36px;height:36px;}
+ .bc-brand>span{font-size:22px;}
+ .bc-navigation{width:100%;justify-content:space-between;gap:0;}
+ .bc-nav-group summary{font-size:12px;padding:9px 4px;gap:5px;}
+ .bc-nav-group:nth-child(n+3) .bc-nav-dropdown{left:auto;right:0;}
+ .bc-nav-dropdown{min-width:210px;}
+ .bc-hero{grid-template-columns:1fr;gap:27px;margin:20px 0 15px;padding:25px 20px;border-radius:13px;}
+ .bc-hero h1{font-size:clamp(42px,11vw,62px);margin:20px 0 16px;}
+ .bc-hero-actions{gap:8px;}
+ .bc-hero-copy>p{font-size:15px;}
+ .bc-terminal{padding:18px 15px;}
+ .bc-paths{grid-template-columns:1fr;gap:9px;margin-bottom:25px;}
+ .bc-paths>a{padding:14px 17px;}
+ .bc-paths strong{font-size:21px;}
+ .bc-terminal-top .bc-kicker{font-size:9px;letter-spacing:.7px;}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;}}

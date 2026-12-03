@@ -92,7 +92,7 @@ export function BusinessPlan() {
             />
           </label>
         </div>
-        <div className="rounded-2xl bg-primary p-6 text-primary-foreground" aria-live="polite">
+        <div className="bc-result-surface rounded-2xl p-6" aria-live="polite">
           {!r ? (
             <p>
               Revisa los campos: el precio debe ser positivo, el descuento entre 0 y 100 y las
@@ -154,7 +154,7 @@ export function BusinessPlan() {
                     <td className="p-3">{money(s.r.revenue)}</td>
                     <td
                       className={
-                        "p-3 font-medium " + (s.r.operating < 0 ? "text-red-700" : "text-primary")
+                        "p-3 font-medium " + (s.r.operating < 0 ? "text-red-300" : "text-primary")
                       }
                     >
                       {money(s.r.operating)}
