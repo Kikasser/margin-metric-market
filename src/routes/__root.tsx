@@ -15,11 +15,14 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 const ADSENSE_ID = "ca-pub-2189538164956745";
 const GTM_ID = "GTM-K2ZHS7DB";
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap";
 
 type ConsentWindow = Window & {
   dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
   googlefc?: {
     callbackQueue?: Record<string, () => void>[];
+    ConsentModePurposeStatusEnum?: { CONSENT_MODE_PURPOSE_STATUS_GRANTED?: number };
     getGoogleConsentModeValues?: () => {
       analyticsStoragePurposeConsentStatus: number;
     };
@@ -141,8 +144,9 @@ export const Route = createRootRouteWithContext<{
         crossOrigin: "anonymous",
       },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+        rel: "preload",
+        as: "style",
+        href: FONT_CSS,
       },
       {
         rel: "icon",
@@ -161,6 +165,15 @@ export const Route = createRootRouteWithContext<{
 function RootShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     const w = window as ConsentWindow;
+
+    // Start fetching font CSS early but do not block the first paint on web fonts.
+    if (!document.getElementById("businesscalc-fonts")) {
+      const fonts = document.createElement("link");
+      fonts.id = "businesscalc-fonts";
+      fonts.rel = "stylesheet";
+      fonts.href = FONT_CSS;
+      document.head.appendChild(fonts);
+    }
 
     if (document.getElementById("google-adsense-script")) {
       return;
@@ -202,7 +215,9 @@ function RootShell({ children }: { children: ReactNode }) {
         // GRANTED = 1.
         // No cargar Analytics si el consentimiento es
         // desconocido, denegado o no está configurado.
-        if (consent?.analyticsStoragePurposeConsentStatus === 1) {
+        const granted = w.googlefc?.ConsentModePurposeStatusEnum?.CONSENT_MODE_PURPOSE_STATUS_GRANTED;
+        if (location.hostname === "businesscalc-e1j.pages.dev" && (navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl !== true && typeof granted === "number" && consent?.analyticsStoragePurposeConsentStatus === granted) {
+          w.gtag?.("consent", "update", { analytics_storage: "granted" });
           loadTagManager();
         }
       },
