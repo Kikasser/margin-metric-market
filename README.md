@@ -26,3 +26,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+
+## Decision lab (December 2026)
+New decision models have English and Spanish pages, editable assumptions, worked examples and limitations. Numeric models export CSV and support printing; all calculations run locally. Optional analytics is consent-gated on the production hostname and emits allowlisted event names only. Run regression checks using `node tests/<model>.test.cjs`. Existing SEO validation tests sitemap, canonicals and resources; the model tests run on changes to public assets.

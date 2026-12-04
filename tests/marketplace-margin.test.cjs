@@ -1,0 +1,3 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const path=require('node:path');const context={module:{exports:{}},console};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../public/marketplace-margin.js'),'utf8'),context);const {calculate}=context.module.exports;
+const v={price:100,discount:0,units:10,cost:40,ship:5,fee:10,returns:0,returncost:0,ad:100,attr:500,fixed:50};let r=calculate(v);assert.equal(r[0],1000);assert.equal(r[1],450);assert.equal(r[2],300);assert.equal(r[4],5);assert.equal(calculate({...v,attr:1001}),null);
+console.log("marketplace-margin regression passed");

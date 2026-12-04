@@ -4,9 +4,9 @@ const groups = [
   {name:"Planificación", items:[["Plan financiero anual","/#plan-anual"],["Simulador mensual","/#simulador"]]},
   {name:"Rentabilidad", items:[["Margen bruto","/calculadoras/margen"],["Punto de equilibrio","/calculadoras/punto-de-equilibrio"],["EBITDA","/calculadoras/ebitda"],["ROI","/calculadoras/roi"],["Precio de venta","/calculadoras/precio-de-venta"],["ROE y ROA","/calculadoras/rentabilidad"]]},
   {name:"Crecimiento", items:[["Coste de adquisición · CAC","/calculadoras/cac"],["Valor del cliente · LTV","/calculadoras/ltv"]]},
-  {name:"Recursos", items:[["Todas las calculadoras","/#calculadoras"],["Guía de gestión","/#guia"],["Sobre mí y contacto","/contacto"]]},
+  {name:"Recursos", items:[["Todas las calculadoras","/#calculadoras"],["Guía de gestión","/#guia"],["Sobre mí y contacto","/contacto"],["Metodología y política editorial","/methodology"]]},
 ];
-export function SiteHeader({ englishHref = "/en/" }: { englishHref?: string }) {
+export function SiteHeader({ englishHref = "/en" }: { englishHref?: string }) {
   return <header className="bc-header">
     <div className="bc-header-inner">
       <Link to="/" className="bc-brand" aria-label="BusinessCalc Financial Tools — inicio">

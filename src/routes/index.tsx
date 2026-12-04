@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://businesscalc-e1j.pages.dev/" },
     ],
-    links: [{ rel: "canonical", href: "https://businesscalc-e1j.pages.dev/" }, {rel:"alternate",hrefLang:"es",href:"https://businesscalc-e1j.pages.dev/"},{rel:"alternate",hrefLang:"en",href:"https://businesscalc-e1j.pages.dev/en/"},{rel:"alternate",hrefLang:"x-default",href:"https://businesscalc-e1j.pages.dev/"}],
+    links: [{ rel: "canonical", href: "https://businesscalc-e1j.pages.dev/" }, {rel:"alternate",hrefLang:"es",href:"https://businesscalc-e1j.pages.dev/"},{rel:"alternate",hrefLang:"en",href:"https://businesscalc-e1j.pages.dev/en"},{rel:"alternate",hrefLang:"x-default",href:"https://businesscalc-e1j.pages.dev/"}],
   }),
   component: Index,
 });
@@ -64,7 +64,7 @@ function Index() {
             ))}
           </div>
         </section>
-        <section id="guia" className="grid gap-8 border-t py-14 md:grid-cols-[0.8fr_1.2fr]">
+        <section className="my-8 rounded-2xl border p-7"><p className="eyebrow text-primary">Nuevos modelos financieros</p><h2 className="mt-2 font-display text-3xl">Decisiones de inversión y venta digital</h2><div className="mt-4 grid gap-4 sm:grid-cols-2"><a className="rounded-lg border p-4 hover:underline" href="/valoracion-inversion">VAN, TIR y plazo de recuperación · 12, 24 y 36 meses →</a><a className="rounded-lg border p-4 hover:underline" href="/margen-marketplace">Margen de marketplace, comisiones, devoluciones y ROAS →</a></div><p className="mt-4"><a href="/methodology" className="underline">Metodología y política editorial</a></p></section><section id="guia" className="grid gap-8 border-t py-14 md:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="eyebrow text-primary">Guía de gestión</p>
             <h2 className="mt-3 font-display text-4xl">Cómo convertir indicadores en decisiones</h2>

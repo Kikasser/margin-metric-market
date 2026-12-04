@@ -1,0 +1,3 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const path=require('node:path');const context={module:{exports:{}},console};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../public/investment.js'),'utf8'),context);const {calculate}=context.module.exports;
+const v={initial:100,flow:10,growth:0,rate:0,months:12,terminal:0};let r=calculate(v);assert.equal(r[0],20);assert.equal(r[2],20);assert.equal(r[3],10);assert.ok(r[1]>0);assert.equal(calculate({...v,flow:-10})[1],null);assert.equal(calculate({...v,months:13}),null);
+console.log("investment regression passed");
