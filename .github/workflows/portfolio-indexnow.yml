@@ -70,5 +70,5 @@ jobs:
                   print(f"::warning::{host}: HTTP {e.code}; no automatic retries")
               except Exception as e:
                   print(f"::warning::{host}: {type(e).__name__}: {e}")
-                    PY
+          PY
           cat "$RUNNER_TEMP/indexnow-summary.txt" >> "$GITHUB_STEP_SUMMARY"
