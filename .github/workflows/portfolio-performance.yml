@@ -1,0 +1,65 @@
+name: Portfolio mobile performance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portfolio-performance.yml']
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-mobile-performance
+  cancel-in-progress: true
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect mobile lab reports (ad network blocked)
+        shell: bash
+        run: |
+          set -u
+          mkdir -p reports
+          npm install --no-save --ignore-scripts lighthouse@12
+          chrome="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$chrome" ]; then echo "Chrome unavailable"; exit 1; fi
+          export CHROME_PATH="$chrome"
+          for host in businesscalc-e1j buildcalc-be5 homecost-fvm timemetrics-fvm roadtripcalc-fvm energycost evcost-bak shipcalc-98u fileilotfvm softwarecompare-fvm; do
+            ./node_modules/.bin/lighthouse "https://$host.pages.dev/" --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --blocked-url-patterns="*googlesyndication.com*" --blocked-url-patterns="*doubleclick.net*" --max-wait-for-load=45000 --output=json --output-path="reports/$host.json" || echo "::warning::Lighthouse could not complete for $host"
+          done
+      - name: Summarize results
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          print("# Mobile laboratory audit — ad networks blocked")
+          print("One synthetic run per production homepage; not real-user Core Web Vitals. Failed tests are shown as unavailable.")
+          print("| Site | Performance | Accessibility | Best practices | SEO | LCP (s) | CLS | TBT (ms) |")
+          print("|---|---:|---:|---:|---:|---:|---:|---:|")
+          from pathlib import Path
+          for host in "businesscalc-e1j buildcalc-be5 homecost-fvm timemetrics-fvm roadtripcalc-fvm energycost evcost-bak shipcalc-98u fileilotfvm softwarecompare-fvm".split():
+              try:
+                  p=Path("reports")/(host+".json")
+                  d=json.loads(p.read_text())
+                  if d.get("runtimeError"): raise ValueError("runtimeError")
+                  cats=d["categories"]; audits=d["audits"]
+                  scores=[round(cats[k]["score"]*100) for k in ["performance","accessibility","best-practices","seo"]]
+                  lcp=audits["largest-contentful-paint"]["numericValue"]/1000
+                  cls=audits["cumulative-layout-shift"]["numericValue"]
+                  tbt=audits["total-blocking-time"]["numericValue"]
+                  print(f"| {host} | "+" | ".join(map(str,scores))+f" | {lcp:.2f} | {cls:.3f} | {tbt:.0f} |")
+              except Exception:
+                  print(f"| {host} | unavailable | — | — | — | — | — | — |")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-mobile-lighthouse
+          path: reports/*.json
+          retention-days: 14
+          if-no-files-found: warn
