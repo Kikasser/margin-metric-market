@@ -30,3 +30,12 @@ npm run dev
 
 ## Decision lab (December 2026)
 New decision models have English and Spanish pages, editable assumptions, worked examples and limitations. Numeric models export CSV and support printing; all calculations run locally. Optional analytics is consent-gated on the production hostname and emits allowlisted event names only. Run regression checks using `node tests/<model>.test.cjs`. Existing SEO validation tests sitemap, canonicals and resources; the model tests run on changes to public assets.
+
+### English design parity
+The English homepage and eight calculators retain their public URLs but use the
+original Spanish React components and the same design stylesheet. To rebuild after
+changes, update the English dictionary if new UI strings appear, then run
+`node scripts/build-english-premium.mjs` and review the generated HTML and JS/CSS
+assets before committing. The original Spanish source and deployment are unchanged.
+Do not regenerate the legacy static English homepage/calculators with the older
+`build-english-pages.py` script; it predates the premium interface.
