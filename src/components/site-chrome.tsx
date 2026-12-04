@@ -9,7 +9,7 @@ const groups = [
 export function SiteHeader() {
   return <header className="bc-header">
     <div className="bc-header-inner">
-      <Link to="/" className="bc-brand" aria-label="BusinessCalc inicio">
+      <Link to="/" className="bc-brand" aria-label="BusinessCalc Financial Tools — inicio">
         <svg viewBox="0 0 48 48" width="45" height="45" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="10" fill="#173c32" stroke="#be9b5f"/><path d="M11 34V15h8c4 0 6 2 6 5s-2 4-4 4c4 0 6 2 6 5s-3 5-7 5h-9zm5-15v4h4c3 0 3-4 0-4zm0 8v3h4c3 0 3-3 0-3z" fill="#e7cf90"/><path d="M29 17h9m-9 7h9m-9 7h9M35 13l3 4-3 4" fill="none" stroke="#e7cf90" strokeWidth="1.5"/></svg>
         <span>Business<span>Calc</span><small>FINANCIAL TOOLS</small></span>
       </Link>
