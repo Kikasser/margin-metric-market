@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { calculators, formatResult, getCalculator } from "@/lib/calculators";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 
@@ -85,6 +85,15 @@ function CalcPage() {
 
 function Calc({ slug }: { slug: string }) {
   const c = getCalculator(slug)!;
+  const sentEvents = useRef(new Set<string>());
+  function track(name: "calculator_used" | "result_generated" | "download_requested") {
+    try {
+      const w = window as Window & { dataLayer?: unknown[]; google_tag_manager?: Record<string, unknown>; googlefc?: { ConsentModePurposeStatusEnum?: { CONSENT_MODE_PURPOSE_STATUS_GRANTED?: number }; getGoogleConsentModeValues?: () => { analyticsStoragePurposeConsentStatus?: number } } };
+      const status = w.googlefc?.ConsentModePurposeStatusEnum?.CONSENT_MODE_PURPOSE_STATUS_GRANTED;
+      if (sentEvents.current.has(name) || location.hostname !== "businesscalc-e1j.pages.dev" || (navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl === true || typeof status !== "number" || w.googlefc?.getGoogleConsentModeValues?.()?.analyticsStoragePurposeConsentStatus !== status || !w.google_tag_manager?.["GTM-K2ZHS7DB"] || !Array.isArray(w.dataLayer)) return;
+      w.dataLayer.push({event: name}); sentEvents.current.add(name);
+    } catch (_) { /* Analytics must not interfere with calculations. */ }
+  }
   const [values, setValues] = useState<Record<string, number>>(
     Object.fromEntries(c.fields.map((f) => [f.key, f.default])),
   );
@@ -171,7 +180,14 @@ function Calc({ slug }: { slug: string }) {
                     step={f.key === "clientes" ? 1 : "any"}
                     inputMode="decimal"
                     value={Number.isNaN(values[f.key]) ? "" : values[f.key]}
-                    onChange={(e) => setValues({ ...values, [f.key]: parseFloat(e.target.value) })}
+                    onChange={(e) => {
+                      const next = { ...values, [f.key]: parseFloat(e.target.value) };
+                      setValues(next);
+                      if (e.nativeEvent.isTrusted) {
+                        track("calculator_used");
+                        try { if (!isInvalid(next) && getResults(next).length > 0) track("result_generated"); } catch (_) { /* no valid result */ }
+                      }
+                    }}
                     className="w-full bg-transparent px-3 py-2.5 font-mono outline-none"
                   />
                   {f.suffix && (
@@ -261,7 +277,7 @@ function Calc({ slug }: { slug: string }) {
                 <button
                   type="button"
                   className="mt-5 rounded-lg border px-4 py-2 text-sm font-medium hover:bg-accent"
-                  onClick={() =>
+                  onClick={(e) => {
                     downloadCsv("businesscalc-" + slug + ".csv", [
                       ["Entradas", "Valor"],
                       ...c.fields.map((f) => [f.label, values[f.key] ?? "No aplicable"]),
@@ -274,8 +290,9 @@ function Calc({ slug }: { slug: string }) {
                             v.results.find((x) => x.label === r.label)?.value ?? "No aplicable",
                         ),
                       ]),
-                    ])
-                  }
+                    ]);
+                    if (e.nativeEvent.isTrusted) track("download_requested");
+                  }}
                 >
                   Descargar cálculo y escenarios CSV
                 </button>
