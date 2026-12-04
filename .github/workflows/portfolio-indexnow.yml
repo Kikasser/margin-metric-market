@@ -1,0 +1,74 @@
+name: Portfolio IndexNow notifications
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portfolio-indexnow.yml']
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-indexnow
+  cancel-in-progress: false
+jobs:
+  notify-changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Verify production keys and notify published changes
+        shell: bash
+        run: |
+          python3 - <<'PY' | tee "$RUNNER_TEMP/indexnow-summary.txt"
+          import json, subprocess, tempfile, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          sites=json.loads("[{\"repo\":\"homecost\",\"host\":\"homecost-fvm.pages.dev\",\"key\":\"40c2764eb6ed98193224f93976438ba4\",\"root\":\"site\"},{\"repo\":\"timemetrics\",\"host\":\"timemetrics-fvm.pages.dev\",\"key\":\"af8e485da7f748251ab25ca0376c1129\",\"root\":\"site\"},{\"repo\":\"roadtripcalc\",\"host\":\"roadtripcalc-fvm.pages.dev\",\"key\":\"0ab31a3fae66740f0158c837eb419cb6\",\"root\":\"site\"},{\"repo\":\"shipcalc\",\"host\":\"shipcalc-98u.pages.dev\",\"key\":\"ce1a126b15b6fee68bbad4eca42fdc05\",\"root\":\"site\"},{\"repo\":\"evcost\",\"host\":\"evcost-bak.pages.dev\",\"key\":\"faf164dc96449d23dc2e0a5fd223c2e5\",\"root\":\"site\"},{\"repo\":\"energycost\",\"host\":\"energycost.pages.dev\",\"key\":\"19e20a0af8b6fb36fd3a7d12cf583d9e\",\"root\":\"site\"},{\"repo\":\"softwarecompare\",\"host\":\"softwarecompare-fvm.pages.dev\",\"key\":\"56ceb3cb30df4395b2537e21e4f2b0ca\",\"root\":\"site\"},{\"repo\":\"margin-metric-market\",\"host\":\"businesscalc-e1j.pages.dev\",\"key\":\"68987214b3cd1af1450574ad1b88d382\",\"root\":\"public\"},{\"repo\":\"buildcalc\",\"host\":\"buildcalc-be5.pages.dev\",\"key\":\"11a7342e9711dd6bf10cbc8c79aa2805\",\"root\":\"site\"},{\"repo\":\"filepilot\",\"host\":\"fileilotfvm.pages.dev\",\"key\":\"fad65e4700c14a6af991713452b0ff58\",\"root\":\"site\"}]")
+          def fetch(url,limit=2_000_000):
+              req=urllib.request.Request(url,headers={"User-Agent":"WebpagesFVM IndexNow verification/1.0"})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  return r.read(limit)
+          def sitemap(data,host):
+              root=ET.fromstring(data)
+              urls=set()
+              for loc in root.findall(".//{*}loc"):
+                  u=(loc.text or "").strip(); p=urlsplit(u)
+                  if p.scheme=="https" and p.netloc==host and not p.query and not p.fragment:
+                      urls.add(u)
+              return urls
+          for s in sites:
+              host=s["host"]; base="https://"+host
+              try:
+                  keyurl=base+"/"+s["key"]+".txt"
+                  if fetch(keyurl,2048).decode("utf-8").strip()!=s["key"]:
+                      raise ValueError("production key missing or mismatched")
+                  live=sitemap(fetch(base+"/sitemap.xml"),host)
+                  with tempfile.TemporaryDirectory() as folder:
+                      subprocess.run(["git","clone","--quiet","--single-branch","--branch","main","--depth","80","--filter=blob:none","https://github.com/Kikasser/"+s["repo"]+".git",folder],check=True,timeout=90)
+                      p=Path(folder)
+                      source=sitemap((p/s["root"]/"sitemap.xml").read_bytes(),host)
+                      changed=set(subprocess.check_output(["git","log","--since=30 hours ago","--format=","--name-only","--diff-filter=ACMRT","--",s["root"],"src/routes"],cwd=p,text=True,timeout=60).splitlines())
+                      candidates=set()
+                      for f in changed:
+                          prefix=s["root"]+"/"
+                          if f.startswith(prefix) and f.endswith(".html"):
+                              rel=f[len(prefix):]
+                              if rel=="index.html": candidates.add(base+"/")
+                              elif rel.endswith("/index.html"): candidates.add(base+"/"+rel[:-10])
+                              else:
+                                  candidates.update([base+"/"+rel,base+"/"+rel[:-5],base+"/"+rel[:-5]+"/"])
+                      if s["repo"]=="margin-metric-market" and any(f.startswith("src/routes/") for f in changed):
+                          candidates.update(source)
+                      selected=sorted(candidates & source & live)
+                  if not selected:
+                      print(f"{host}: no published HTML/route changes in the lookback."); continue
+                  payload=json.dumps({"host":host,"key":s["key"],"keyLocation":keyurl,"urlList":selected}).encode()
+                  request=urllib.request.Request("https://api.indexnow.org/indexnow",data=payload,headers={"Content-Type":"application/json; charset=utf-8","User-Agent":"WebpagesFVM IndexNow/1.0"},method="POST")
+                  with urllib.request.urlopen(request,timeout=30) as response:
+                      print(f"{host}: {len(selected)} changed URLs submitted; HTTP {response.status}")
+              except urllib.error.HTTPError as e:
+                  print(f"::warning::{host}: HTTP {e.code}; no automatic retries")
+              except Exception as e:
+                  print(f"::warning::{host}: {type(e).__name__}: {e}")
+                    PY
+          cat "$RUNNER_TEMP/indexnow-summary.txt" >> "$GITHUB_STEP_SUMMARY"
