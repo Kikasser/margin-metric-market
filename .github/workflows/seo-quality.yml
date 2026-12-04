@@ -131,7 +131,8 @@ jobs:
           else:
               # BusinessCalc uses generated TanStack routes rather than static HTML.
               source = read(Path("src/lib/calculators.ts"))
-              valid = {origin+"/"} | {origin+"/calculadoras/"+v for v in re.findall(r'\bslug:\s*"([^"]+)"', source)}
+              valid = {origin+"/", origin+"/contacto"} | {origin+"/calculadoras/"+v for v in re.findall(r'\bslug:\s*"([^"]+)"', source)}
+              if not (root/"contacto.html").is_file(): err("Missing author contact page")
               for url in sitemap:
                   if url not in valid: err(f"Sitemap URL does not correspond to a calculator route: {url}")
               for url in sorted(valid-set(sitemap)): warn(f"Calculator missing from sitemap: {url}")

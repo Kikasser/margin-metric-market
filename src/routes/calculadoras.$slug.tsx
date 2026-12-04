@@ -370,7 +370,7 @@ function Calc({ slug }: { slug: string }) {
             )}
             <p className="text-sm text-muted-foreground">
               Edición de diciembre de 2026. ¿Detectas un error?{" "}
-              <a className="underline" href="mailto:franvidalmartinezz@gmail.com">
+              <a className="underline" href="/contacto">
                 Envíanos una corrección.
               </a>{" "}
               Los cálculos son orientativos, no recomendaciones financieras personalizadas.

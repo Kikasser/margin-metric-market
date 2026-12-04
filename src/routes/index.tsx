@@ -122,7 +122,7 @@ function Index() {
             Si detectas una fórmula incorrecta o quieres sugerir un caso de uso,{" "}
             <a
               className="font-medium text-primary underline"
-              href="mailto:franvidalmartinezz@gmail.com"
+              href="/contacto"
             >
               contacta con el responsable del sitio
             </a>

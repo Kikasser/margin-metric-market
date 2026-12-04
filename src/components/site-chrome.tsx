@@ -4,7 +4,7 @@ const groups = [
   {name:"Planificación", items:[["Plan financiero anual","/#plan-anual"],["Simulador mensual","/#simulador"]]},
   {name:"Rentabilidad", items:[["Margen bruto","/calculadoras/margen"],["Punto de equilibrio","/calculadoras/punto-de-equilibrio"],["EBITDA","/calculadoras/ebitda"],["ROI","/calculadoras/roi"],["Precio de venta","/calculadoras/precio-de-venta"],["ROE y ROA","/calculadoras/rentabilidad"]]},
   {name:"Crecimiento", items:[["Coste de adquisición · CAC","/calculadoras/cac"],["Valor del cliente · LTV","/calculadoras/ltv"]]},
-  {name:"Recursos", items:[["Todas las calculadoras","/#calculadoras"],["Guía de gestión","/#guia"]]},
+  {name:"Recursos", items:[["Todas las calculadoras","/#calculadoras"],["Guía de gestión","/#guia"],["Sobre mí y contacto","/contacto"]]},
 ];
 export function SiteHeader() {
   return <header className="bc-header">
@@ -36,8 +36,8 @@ export function SiteFooter() {
           <a href="/privacidad" className="hover:underline">
             Política de privacidad y cookies
           </a>
-          <a href="mailto:franvidalmartinezz@gmail.com" className="hover:underline">
-            Contacto
+          <a href="/contacto" className="hover:underline">
+            Sobre mí y contacto
           </a>
         </div>
       </div>
