@@ -329,3 +329,5 @@ select option{background:#1b3529;color:#f1eee1;}
  .bc-terminal-top .bc-kicker{font-size:9px;letter-spacing:.7px;}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
+
+.bc-lang {color:#ead099;font-size:13px;font-weight:700;white-space:nowrap;text-decoration:underline;}

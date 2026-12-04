@@ -6,7 +6,7 @@ const groups = [
   {name:"Crecimiento", items:[["Coste de adquisición · CAC","/calculadoras/cac"],["Valor del cliente · LTV","/calculadoras/ltv"]]},
   {name:"Recursos", items:[["Todas las calculadoras","/#calculadoras"],["Guía de gestión","/#guia"],["Sobre mí y contacto","/contacto"]]},
 ];
-export function SiteHeader() {
+export function SiteHeader({ englishHref = "/en/" }: { englishHref?: string }) {
   return <header className="bc-header">
     <div className="bc-header-inner">
       <Link to="/" className="bc-brand" aria-label="BusinessCalc Financial Tools — inicio">
@@ -17,6 +17,7 @@ export function SiteHeader() {
         {groups.map(g=><details className="bc-nav-group" key={g.name} onToggle={e=>{if(e.currentTarget.open){document.querySelectorAll<HTMLDetailsElement>(".bc-nav-group[open]").forEach(d=>{if(d!==e.currentTarget)d.open=false;});}}}><summary>{g.name}<span className="bc-chevron"/></summary><div className="bc-nav-dropdown">{g.items.map(([name,url])=><a href={url} key={url} onClick={e=>{const d=e.currentTarget.closest("details");if(d)d.open=false;}}>{name}</a>)}</div></details>)}
       </nav>
       <a className="bc-header-action" href="/#plan-anual">Mi plan financiero</a>
+      <a href={englishHref} lang="en" hrefLang="en" className="bc-lang">English · EN</a>
     </div>
   </header>;
 }

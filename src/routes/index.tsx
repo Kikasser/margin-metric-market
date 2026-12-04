@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://businesscalc-e1j.pages.dev/" },
     ],
-    links: [{ rel: "canonical", href: "https://businesscalc-e1j.pages.dev/" }],
+    links: [{ rel: "canonical", href: "https://businesscalc-e1j.pages.dev/" }, {rel:"alternate",hrefLang:"es",href:"https://businesscalc-e1j.pages.dev/"},{rel:"alternate",hrefLang:"en",href:"https://businesscalc-e1j.pages.dev/en/"},{rel:"alternate",hrefLang:"x-default",href:"https://businesscalc-e1j.pages.dev/"}],
   }),
   component: Index,
 });

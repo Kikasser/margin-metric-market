@@ -6,6 +6,8 @@ import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { decisionGuides } from "@/lib/decision-guides";
 import { downloadCsv } from "@/lib/decision-model";
 
+const englishSlugs: Record<string,string> = {"margen": "profit-margin", "punto-de-equilibrio": "break-even", "ebitda": "ebitda", "roi": "roi", "cac": "cac", "ltv": "ltv", "precio-de-venta": "selling-price", "rentabilidad": "profitability"};
+
 const guides: Record<string, [string, string, string]> = {
   margen: [
     "El margen bruto mide qué porcentaje del precio queda después del coste directo. El markup expresa ese mismo beneficio respecto al coste, no al precio.",
@@ -71,7 +73,7 @@ export const Route = createFileRoute("/calculadoras/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: c
-        ? [{ rel: "canonical", href: `https://businesscalc-e1j.pages.dev/calculadoras/${c.slug}` }]
+        ? [{ rel: "canonical", href: `https://businesscalc-e1j.pages.dev/calculadoras/${c.slug}` }, {rel:"alternate",hrefLang:"es",href:`https://businesscalc-e1j.pages.dev/calculadoras/${c.slug}`},{rel:"alternate",hrefLang:"en",href:`https://businesscalc-e1j.pages.dev/en/calculators/${englishSlugs[c.slug]}`},{rel:"alternate",hrefLang:"x-default",href:`https://businesscalc-e1j.pages.dev/calculadoras/${c.slug}`}]
         : [],
     };
   },
@@ -159,7 +161,7 @@ function Calc({ slug }: { slug: string }) {
   const guide = guides[slug];
   return (
     <div className="min-h-screen">
-      <SiteHeader />
+      <SiteHeader englishHref={`/en/calculators/${englishSlugs[slug]}`} />
       <main className="mx-auto max-w-6xl px-6 py-14">
         <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">
           ← Todas las calculadoras
